@@ -14,17 +14,34 @@ int main() {
         return 1;
     }
 
+    SDL_Renderer *renderer = SDL_CreateRenderer(window,NULL);
+    if (renderer == nullptr) {
+        std::cout <<"SDL_CreateRenderer failed\n";
+        SDL_DestroyWindow(window);
+        SDL_Quit();
+        return 1;
+    }
+
     bool running = true;
+    SDL_FRect player = {100.0f,100.0f,50.0f,50.0f};
     while (running) {
         SDL_Event event;
         while (SDL_PollEvent(&event)) {
             if (event.type == SDL_EVENT_QUIT) {
                 running = false;
             }
-            SDL_Delay(16); //slowing down the loop for CPU
         }
+        SDL_SetRenderDrawColor(renderer, 20, 20, 20, 255);
+        SDL_RenderClear(renderer);
+
+        SDL_SetRenderDrawColor(renderer, 200,50,50,255);
+        SDL_RenderFillRect(renderer, &player);
+
+        SDL_RenderPresent(renderer);
+        SDL_Delay(16); //slowing down the loop for CPU
     }
 
+    SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
     SDL_Quit();
     return 0;
